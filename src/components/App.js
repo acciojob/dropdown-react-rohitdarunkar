@@ -136,17 +136,93 @@ const states = [{
 		}]
 	}]
 }];
+function App() {
+  const [stateIndex, setStateIndex] = useState(0);
+  const [cityIndex, setCityIndex] = useState(0);
+  const [landmarkIndex, setLandmarkIndex] = useState(0);
 
+  const selectedState = states[stateIndex];
+  const selectedCity = selectedState.city[cityIndex];
+  const selectedLandmark = selectedCity.landmarks[landmarkIndex];
 
-function App() 
-{
-	// Do not alter/remove main div
-	return (
-	<div id="main">
-		
-	</div>
-	);
+  const handleStateChange = (e) => {
+    const index = Number(e.target.value);
+    setStateIndex(index);
+    setCityIndex(0);
+    setLandmarkIndex(0);
+  };
+
+  const handleCityChange = (e) => {
+    const index = Number(e.target.value);
+    setCityIndex(index);
+    setLandmarkIndex(0);
+  };
+
+  const handleLandmarkChange = (e) => {
+    setLandmarkIndex(Number(e.target.value));
+  };
+
+  return (
+    <div id="main">
+      <h1>Select Location</h1>
+
+      <div className="bg-pink">
+
+        
+        <div>
+          <p>States :</p>
+          <select id="state" value={stateIndex} onChange={handleStateChange}>
+            {states.map((state, index) => (
+              <option key={index} value={index}>
+                {state.name}
+              </option>
+            ))}
+          </select>
+
+          <p>Cities :</p>
+          <select id="city" value={cityIndex} onChange={handleCityChange}>
+            {selectedState.city.map((city, index) => (
+              <option key={index} value={index}>
+                {city.name}
+              </option>
+            ))}
+          </select>
+
+         <p>Landmarks :</p>
+          <select
+            id="landmark"
+            value={landmarkIndex}
+            onChange={handleLandmarkChange}
+          >
+            {selectedCity.landmarks.map((landmark, index) => (
+              <option key={index} value={index}>
+                {landmark.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        
+        <div>
+          <div>
+            <h3 id="state-name">{selectedState.name}</h3>
+            <p id="state-description">{selectedState.description}</p>
+          </div>
+
+          <div>
+            <h3 id="city-name">{selectedCity.name}</h3>
+            <p id="city-description">{selectedCity.description}</p>
+          </div>
+
+          <div>
+            <h3 id="landmark-name">{selectedLandmark.name}</h3>
+            <p id="landmark-description">{selectedLandmark.description}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
 }
-
 
 export default App;
