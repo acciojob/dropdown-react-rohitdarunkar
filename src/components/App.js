@@ -1,4 +1,4 @@
-import React, { useState,useReducer } from "react";
+import React, { useState, useReducer } from "react";
 import "./../styles/App.css";
 
 
@@ -136,6 +136,7 @@ const states = [{
 		}]
 	}]
 }];
+
 function App() {
   const [stateIndex, setStateIndex] = useState(0);
   const [cityIndex, setCityIndex] = useState(0);
@@ -167,8 +168,6 @@ function App() {
       <h1>Select Location</h1>
 
       <div className="bg-pink">
-
-        
         <div>
           <p>States :</p>
           <select id="state" value={stateIndex} onChange={handleStateChange}>
@@ -188,7 +187,7 @@ function App() {
             ))}
           </select>
 
-         <p>Landmarks :</p>
+          <p>Landmarks :</p>
           <select
             id="landmark"
             value={landmarkIndex}
@@ -202,24 +201,22 @@ function App() {
           </select>
         </div>
 
-        
         <div>
           <div>
-            <h3 id="state-name">{selectedState.name}</h3>
+            <h3 id="state-title">{selectedState.name}</h3>
             <p id="state-description">{selectedState.description}</p>
           </div>
 
           <div>
-            <h3 id="city-name">{selectedCity.name}</h3>
+            <h3 id="city-title">{selectedCity.name}</h3>
             <p id="city-description">{selectedCity.description}</p>
           </div>
 
           <div>
-            <h3 id="landmark-name">{selectedLandmark.name}</h3>
+            <h3 id="landmark-title">{selectedLandmark.name}</h3>
             <p id="landmark-description">{selectedLandmark.description}</p>
           </div>
         </div>
-
       </div>
     </div>
   );
